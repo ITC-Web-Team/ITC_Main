@@ -1,13 +1,13 @@
 {% extends '_base.html' %} {% load static %} {% block content %}
 
 <!-- Hero -->
-<section class="px-4 pt-32 pb-16 text-center sm:pt-44 sm:pb-24">
-  <img
-    src="{% static 'img/itc-logo.png' %}"
-    alt="Institute Technical Council"
-    class="mx-auto h-24 w-auto sm:h-32"
-  />
-  <h1 class="page-title mx-auto mt-8 max-w-4xl">Institute Technical Council</h1>
+<section class="px-4 pt-28 pb-16 text-center sm:pt-36 sm:pb-24">
+  <button type="button" class="robot-btn" aria-label="Say hi to the ITC robot">
+    <span class="robot-glow" aria-hidden="true"></span>
+    <span class="robot-bubble" aria-hidden="true">Hi!</span>
+    <span class="robot-float"><svg class="robot-svg" data-robot></svg></span>
+  </button>
+  <h1 class="page-title mx-auto mt-6 max-w-4xl">Institute Technical Council</h1>
   <p class="page-lead mx-auto">
     The home of technical activity at IIT Bombay: clubs, tech teams, competition
     teams, events and projects, all in one place.

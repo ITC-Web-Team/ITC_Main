@@ -169,6 +169,67 @@
       }
       .icon-btn:hover { border-color: rgba(167, 139, 250, 0.55); background: rgba(139, 92, 246, 0.15); color: #fff; }
 
+      /* Robot mascot and start-up animation (see static/js/robot.js) */
+      @keyframes rb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1px); } }
+      @keyframes rb-sway { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1px); } 75% { transform: translateX(1px); } }
+      @keyframes rb-flicker { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes rb-charge { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1.6); opacity: 1; } }
+      @keyframes rb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes rb-pop { 0% { transform: translateY(18px) scale(0.94); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+      @keyframes rb-pulse { 0%, 100% { transform: translateY(-4px) scale(1); } 50% { transform: translateY(-4px) scale(1.03); } }
+      @keyframes rb-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+      @keyframes rb-drift { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.08) rotate(4deg); } }
+      @keyframes rb-flash { 0% { opacity: 0.7; } 100% { opacity: 0; } }
+      .rb-body { animation: rb-bob 0.9s steps(1) infinite; }
+      .rb-head { animation: rb-bob 0.9s steps(1) infinite; animation-delay: 0.15s; }
+      .rb-antenna { animation: rb-sway 0.9s steps(1) infinite; animation-delay: 0.3s; }
+      .rb-arm-r { animation: rb-bob 0.9s steps(1) infinite; animation-delay: 0.3s; }
+      .rb-arm-l { animation: rb-bob 0.9s steps(1) infinite; animation-delay: 0.45s; }
+      .rb-thruster { animation: rb-bob 0.9s steps(1) infinite; animation-delay: 0.05s; }
+      .rb-flame-a { animation: rb-flicker 0.18s steps(1) infinite; }
+      .rb-flame-b { animation: rb-flicker 0.18s steps(1) infinite reverse; }
+      .rb-charge { animation: rb-charge 1.6s ease-in-out forwards; }
+
+      /* Hero mascot: floats, waves hi when tapped */
+      .robot-btn { position: relative; display: block; margin: 0 auto; padding: 0.5rem 1.5rem; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .robot-btn:focus-visible { outline: 2px solid #a78bfa; outline-offset: 4px; border-radius: 1rem; }
+      .robot-glow { position: absolute; left: 50%; top: 52%; width: 15rem; height: 15rem; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(139, 92, 246, 0.38), transparent 65%); filter: blur(10px); pointer-events: none; }
+      .robot-float { position: relative; display: block; animation: rb-float 3.2s ease-in-out infinite; }
+      .robot-svg { display: block; width: 160px; height: auto; }
+      @media (min-width: 640px) { .robot-svg { width: 200px; } }
+      .robot-bubble {
+        position: absolute; left: calc(50% + 2.6rem); top: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 9999px;
+        border: 1px solid rgba(167, 139, 250, 0.45); background: rgba(17, 10, 31, 0.95); color: #fff; font-weight: 600; font-size: 0.95rem;
+        opacity: 0; transform: scale(0.7) translateY(6px); transform-origin: left bottom; transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+      }
+      .robot-btn.is-waving .robot-bubble { opacity: 1; transform: scale(1) translateY(0); }
+
+      /* Start-up animation */
+      .itc-intro { position: fixed; inset: 0; z-index: 9000; overflow: hidden; background: #07040d; cursor: pointer; opacity: 1; transition: opacity 0.9s ease-in-out; }
+      .itc-intro[data-stage="fade"] { opacity: 0; pointer-events: none; }
+      .itc-intro-void { position: absolute; inset: 0; clip-path: circle(0px at 50% 50%); transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.35, 1); }
+      .itc-intro[data-stage="burst"] .itc-intro-void, .itc-intro[data-stage="fade"] .itc-intro-void { clip-path: circle(150vmax at 50% 50%); }
+      .itc-intro-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, #150a2b 0%, #0c0619 40%, #07040d 75%, #050309 100%); }
+      .itc-intro-nebula { position: absolute; inset: -20%; opacity: 0.4; animation: rb-drift 8s ease-in-out infinite;
+        background: radial-gradient(circle at 30% 35%, rgba(167, 139, 250, 0.28), transparent 35%), radial-gradient(circle at 72% 60%, rgba(217, 70, 239, 0.18), transparent 38%), radial-gradient(circle at 55% 80%, rgba(59, 130, 246, 0.14), transparent 40%); }
+      .itc-intro-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .itc-intro-ring { position: absolute; left: 50%; top: 50%; width: 60vmin; height: 60vmin; border-radius: 9999px; border: 1px dashed rgba(196, 181, 253, 0.2); transform: translate(-50%, -50%); animation: rb-spin 18s linear infinite; }
+      .itc-intro-ring-2 { width: 90vmin; height: 90vmin; border-color: rgba(196, 181, 253, 0.1); animation-duration: 28s; animation-direction: reverse; }
+      .itc-intro-logo { position: absolute; left: 50%; top: 50%; width: 14rem; max-width: 70vw; transform: translate(-50%, -50%) scale(0.9); opacity: 0; filter: drop-shadow(0 0 24px rgba(167, 139, 250, 0.55)); transition: transform 0.7s ease-out 0.5s, opacity 0.7s ease-out 0.5s; }
+      .itc-intro[data-stage="burst"] .itc-intro-logo, .itc-intro[data-stage="fade"] .itc-intro-logo { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      .itc-intro-char { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: transform 0.7s ease-out, opacity 0.7s ease-out; }
+      .itc-intro[data-stage="burst"] .itc-intro-char, .itc-intro[data-stage="fade"] .itc-intro-char { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+      .itc-intro-pop { animation: rb-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .itc-intro-float { animation: rb-float 3.2s ease-in-out infinite; }
+      .itc-intro[data-stage="charge"] .itc-intro-float { animation: rb-pulse 0.9s ease-in-out infinite; }
+      .itc-intro-robot { display: block; width: min(200px, 52vw); height: auto; }
+      .itc-intro-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, rgba(221, 214, 254, 0.45), rgba(139, 92, 246, 0.15) 35%, transparent 65%); }
+      .itc-intro[data-stage="burst"] .itc-intro-flash { animation: rb-flash 0.9s ease-out forwards; }
+      .itc-intro-skip { position: absolute; bottom: 1.5rem; left: 0; right: 0; text-align: center; font-size: 0.75rem; color: rgba(221, 214, 254, 0.45); }
+      @media (prefers-reduced-motion: reduce) {
+        .rb-body, .rb-head, .rb-antenna, .rb-arm-r, .rb-arm-l, .rb-thruster, .robot-float { animation: none; }
+      }
+
       /* Navigation */
       .site-nav {
         border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 1rem;
@@ -405,5 +466,6 @@
         });
       });
     </script>
+    <script src="{% static 'js/robot.js' %}?v=1" data-logo="{% static 'img/itc-logo.png' %}"></script>
   </body>
 </html>
