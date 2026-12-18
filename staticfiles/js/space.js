@@ -129,6 +129,11 @@
   var comet = null;
   var nextComet = 4000;
 
+  var docStyle = document.documentElement.style;
+  var glowTick = 0;
+  var lastGx = null;
+  var lastGy = null;
+
   function spawnComet() {
     var fromLeft = Math.random() < 0.5;
     var speed = rand(30, 42); // art pixels per second: slow
@@ -167,19 +172,20 @@
 
   function listenForTilt() {
     if (typeof window.DeviceOrientationEvent === 'undefined') return;
+    // Listening is harmless before permission: events simply start once it is granted.
+    window.addEventListener('deviceorientation', onOrientation);
     if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-      // iOS asks for permission, and only from a tap. Ask on the first one.
+      // iOS only hands out motion data after a tap, so ask on the first one.
       var ask = function () {
         window.removeEventListener('touchend', ask);
         window.removeEventListener('click', ask);
-        window.DeviceOrientationEvent.requestPermission().then(function (state) {
-          if (state === 'granted') window.addEventListener('deviceorientation', onOrientation);
-        }).catch(function () { /* not allowed: the idle drift still runs */ });
+        try {
+          var result = window.DeviceOrientationEvent.requestPermission();
+          if (result && result.catch) result.catch(function () { /* declined: the idle drift still runs */ });
+        } catch (e) { /* ignore */ }
       };
       window.addEventListener('touchend', ask, { passive: true });
       window.addEventListener('click', ask);
-    } else {
-      window.addEventListener('deviceorientation', onOrientation);
     }
   }
 
@@ -201,6 +207,18 @@
     // Idle drift keeps the depth visible even without a sensor or a pointer.
     var ix = tiltX + Math.sin(time * 0.35) * 0.22;
     var iy = tiltY + Math.cos(time * 0.27) * 0.16;
+    // Share the tilt with the page so card glows can follow it (every other frame is plenty).
+    glowTick = (glowTick + 1) % 2;
+    if (glowTick === 0) {
+      var gx = Math.round(clamp(ix, -1, 1) * 100) / 100;
+      var gy = Math.round(clamp(iy, -1, 1) * 100) / 100;
+      if (gx !== lastGx || gy !== lastGy) {
+        lastGx = gx;
+        lastGy = gy;
+        docStyle.setProperty('--tilt-x', gx);
+        docStyle.setProperty('--tilt-y', gy);
+      }
+    }
     var amp = 16; // art pixels the nearest layer can shift
     var scrollArt = scrollY / PX;
     var warp = clamp(Math.abs(scrollVel) / PX, 0, 60);
@@ -237,7 +255,7 @@
     var pd = 0.55;
     var span = H * 2.4;
     var px = Math.round(W * 0.76 - planet.w / 2 + ix * amp * pd);
-    var py = Math.round(wrap(H * 0.16 + iy * amp * 0.7 * pd - scrollArt * pd * 0.22 + planet.h, span) - planet.h);
+    var py = Math.round(wrap(H * 0.098 + iy * amp * 0.7 * pd - scrollArt * pd * 0.22 + planet.h, span) - planet.h);
     if (py < H && py > -planet.h) {
       ctx.globalAlpha = 0.55; // dim, so text passing over it stays readable
       ctx.drawImage(planet.cv, px, py);

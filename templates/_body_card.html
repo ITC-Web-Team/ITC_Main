@@ -1,4 +1,4 @@
-<a href="{% url 'body_detail' body.name %}" class="card group flex flex-col p-6 hover:-translate-y-0.5">
+<a href="{% url 'body_detail' body.name %}" class="card group flex flex-col p-6 hover:-translate-y-0.5" data-reveal data-glow>
   <div class="flex items-center gap-4">
     {% include '_logo_tile.html' with src=body.get_logo_url name=body.name cls='h-14 w-14 rounded-xl text-lg' %}
     <h2 class="text-lg font-semibold leading-snug text-white">{{ body.name }}</h2>

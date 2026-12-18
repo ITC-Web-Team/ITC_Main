@@ -3,7 +3,7 @@
   {% include '_page_header.html' with title='Portals' description='Web apps and tools' %}
   <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {% for portal in portals %}
-    <a href="{{ portal.link }}" target="_blank" rel="noopener noreferrer" class="card group flex flex-col overflow-hidden hover:-translate-y-0.5">
+    <a href="{{ portal.link }}" target="_blank" rel="noopener noreferrer" class="card group flex flex-col overflow-hidden hover:-translate-y-0.5" data-reveal data-glow>
       {% if portal.banner %}
       <div class="aspect-video w-full overflow-hidden border-b border-violet-300/10">
         <img src="{{ portal.banner.url }}" alt="" loading="lazy" class="h-full w-full object-cover" />
