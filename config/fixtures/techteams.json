@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Autonomous Underwater Vehicle (AUV) IIT Bombay",
+    "match": "Autonomous Underwater Vehicle (AUV) IIT Bombay",
+    "short_description": "Student-led team building the Matsya series of autonomous underwater vehicles since 2011.",
+    "description": "Founded in 2011, AUV-IIT Bombay is a student-led multidisciplinary team pioneering research and innovation in Autonomous Underwater Vehicles (AUVs). The team has built seven generations of AUVs, recognized as the Matsya series, with the eighth-generation vehicle currently underway. Our AUVs showcase advancements in mechanical design, control systems, computer vision and system designs. The team has consistently ranked among the global teams at RoboSub and promotes marine robotics and STEM education through workshops and outreach initiatives.",
+    "contact_email": "anujpatel.ap0808@gmail.com",
+    "website": "https://www.auv-iitb.org/",
+    "linkedin": "https://in.linkedin.com/company/auv-iitbombay",
+    "instagram": "https://www.instagram.com/auviitb/",
+    "github": "https://github.com/auv-iitb"
+  },
+  {
+    "name": "IIT Bombay Racing",
+    "match": "IIT Bombay Racing",
+    "short_description": "India's premier Formula Student Electric team, racing since 2007, with a driverless car.",
+    "description": "IIT Bombay Racing is India's premier Formula Student Electric team, built on a shared love for engineering and motorsport at one of the country's most respected institutions. Since 2007, we have been driven by one simple goal to design and build race cars that challenge what students are capable of. We were the first team in India to go electric, making the switch in 2012 when EVs were still a gamble. And we didn't stop there we pushed further into driverless technology, becoming first student team in the country to compete in autonomous racing. Nearly two decades in, we have taken our cars to over ten international competitions, racing against top engineering universities from across the world. Every car we build carries with it hundreds of hours of hard work, plenty of sleepless nights, and a team that genuinely believes in what they are building.\n\nIIT Bombay Racing Driverless, established in 2020, is a 20-member team building a fully autonomous Formula Student race car, organised into four subsystems: Perception, SLAM, Path Planning & Controls, and Autonomous Integration & Simulation.",
+    "contact_email": "manya.u.shah@gmail.com",
+    "website": "https://www.iitbracing.org/",
+    "linkedin": "https://in.linkedin.com/company/iit-bombay-racing",
+    "instagram": "https://www.instagram.com/iitbombayracing/",
+    "github": "https://github.com/IITB-Racing-Team"
+  },
+  {
+    "name": "IITB Rocket Team",
+    "match": "IITB Rocket Team",
+    "short_description": "Student team building high-power amateur rockets for the IREC competition in Texas.",
+    "description": "IITB Rocket team is a student led team building high power amateur rockets divided into four subsystems namely, Propulsion, Airframe and Recovery, Avionics, Payload, and Business. Every year team participates in the biggest rocketry competition, International Rocket Engineering Competition, at Texas, US in the month of June.",
+    "contact_email": "arravinthrvenu@gmail.com",
+    "website": "https://iitbrocketteam.in/",
+    "linkedin": "https://www.linkedin.com/company/iitbrocketteam/",
+    "instagram": "https://www.instagram.com/iitb.rocket.team",
+    "github": "https://github.com/IITB-Rocket-Team-Avionics"
+  },
+  {
+    "name": "Student Satellite Program (SSP) IIT Bombay",
+    "match": "Student Satellite Program (SSP) IIT Bombay",
+    "short_description": "Student satellite program making IIT Bombay a centre of excellence in space technology.",
+    "description": "The IIT Bombay Student Satellite Program (IITBSSP) is a landmark project taken up by students with a vision to make IIT Bombay a respected centre of excellence in satellite and space technology in the world.",
+    "contact_email": "ameya.marakarkandy@gmail.com",
+    "website": "https://www.aero.iitb.ac.in/satlab/",
+    "linkedin": "https://in.linkedin.com/company/iitbssp",
+    "instagram": "https://www.instagram.com/iitbssp/",
+    "github": "https://github.com/Student-Satellite-IITB"
+  },
+  {
+    "name": "Team ChemEca",
+    "match": "Team Chemeca",
+    "short_description": "Climate-tech team developing direct air capture and carbon capture solutions.",
+    "description": "Team ChemEca IIT Bombay is a student-led sustainable engineering team focused on developing innovative climate-tech solutions for carbon capture, clean energy, and environmental sustainability. Our multidisciplinary team works across research, process simulation, instrumentation, and business development to design scalable and energy-efficient systems that contribute to a low-carbon future. We are currently working on the integration of Direct Air Capture (DAC) technology with HVAC systems and indoor air purifiers to simultaneously improve indoor air quality and reduce atmospheric CO₂ levels. Our work combines adsorbent development, process modeling, automation, techno-commercial analysis, and first-principles-based simulation studies to bridge the gap between research and real-world implementation. Through innovation, collaboration, and interdisciplinary engineering, Team ChemEca aims to create practical and impactful solutions for global climate and sustainability challenges.",
+    "contact_email": "23b0338@iitb.ac.in",
+    "website": "https://chemecaiitb.github.io/ChemEca/",
+    "linkedin": "https://www.linkedin.com/company/team-chemeca/",
+    "instagram": "https://www.instagram.com/chemeca.iitb",
+    "github": "https://github.com/CHEMECAIITB/ChemEca"
+  },
+  {
+    "name": "Team ExoFly",
+    "match": "Team ExoFly",
+    "short_description": "Autonomous payload-logistics drone (UAS) team for mission-critical applications.",
+    "description": "Team ExoFly is a multidisciplinary student technical team at IIT Bombay dedicated to developing high-end, autonomous Payload-Logistics Unmanned Aerial Systems (UAS) for mission-critical applications. Comprising over 10 students across various disciplines—including Aerospace, Computer Science, Electrical, Mechanical, and IEOR—the team operates under the mentorship of Prof. Shashi Ranjan Kumar. ExoFly focuses on bridging the utility gap between agile autonomous platforms and heavy-lift industrial systems by implementing an end-to-end systems engineering framework.",
+    "contact_email": "22b0059@iitb.ac.in",
+    "website": "https://exofly-iitb.github.io/",
+    "linkedin": "https://www.linkedin.com/company/exofly/",
+    "instagram": "https://www.instagram.com/iitb_exofly/"
+  },
+  {
+    "name": "Team Rakshak",
+    "match": "Team Rakshak",
+    "short_description": "50+ students building UAV fleets to support search and rescue after disasters.",
+    "description": "Rakshak IITB is the official team of IIT Bombay consisting of 50+ students from various disciplines who work collaboratively to develop a fleet of robust Unmanned Aerial Vehicles (UAVs) to support Search and Rescue Operations (SRO) in the event of a disaster. The team was formed in the year 2015 by some of the IITB enthusiasts to build drones/planes that can be used for rescue missions.",
+    "contact_email": "rakshak.uavs@gmail.com",
+    "instagram": "https://www.instagram.com/rakshakiitb"
+  },
+  {
+    "name": "Team Shunya",
+    "match": "Team Shunya",
+    "short_description": "Interdisciplinary team designing net-zero, climate-responsive housing for India.",
+    "description": "Team SHUNYA is a multidisciplinary student team from the Indian Institute of Technology Bombay dedicated to developing sustainable, energy-efficient, and climate-responsive housing solutions for India. The team works at the intersection of engineering, architecture, sustainability, and emerging technologies to design affordable and scalable net-zero built environments. Over the years, Team SHUNYA has represented IIT Bombay at multiple international platforms including the Solar Decathlon Build and Design Challenges, consistently delivering innovative solutions focused on thermal comfort, energy optimization, water sustainability, and occupant well-being.\n\nThe team comprises students from diverse disciplines including Civil Engineering, Electrical Engineering, Energy Science, Mechanical Engineering, Design, enabling a highly interdisciplinary approach toward solving real-world challenges in the built environment. By integrating passive design strategies, smart automation, AI-driven systems, and renewable energy technologies, Team SHUNYA aims to bridge the gap between research and practical implementation while contributing toward a more sustainable and resilient future.",
+    "contact_email": "prerakpatidar.shunyaiitb@gmail.com",
+    "website": "https://teamshunya.com/",
+    "linkedin": "https://www.linkedin.com/company/teamshunya-iitb",
+    "instagram": "https://www.instagram.com/teamshunya_iitb"
+  },
+  {
+    "name": "iGEM IIT Bombay",
+    "match": "iGEM IIT Bombay",
+    "short_description": "Multidisciplinary undergraduates applying synthetic biology to real-world challenges.",
+    "description": "We are a multidisciplinary team of undergraduate students from IIT Bombay, driven by a shared interest in synthetic biology and its potential to address real-world challenges. Our team brings together diverse perspectives from engineering, biology, and computational thinking, allowing us to approach problems with both scientific rigor and creative curiosity. Our aim is to build solutions that are not only technically sound but also socially meaningful, scalable, and ethically responsible. We see ourselves as learners, innovators, and communicators working at the intersection of science and impact.",
+    "contact_email": "singhvi.angel@gmail.com",
+    "website": "https://www.igem-iitb.in/",
+    "linkedin": "https://www.linkedin.com/company/igem-iit-bombay/",
+    "instagram": "https://www.instagram.com/igem_iitb/"
+  },
+  {
+    "name": "SPART (Solar Powered Airship Research Team)",
+    "match": "SPART (Solar Powered Airship Research Team)",
+    "short_description": "Building solar-powered airships from scratch, from aerodynamics to autonomous controls.",
+    "description": "SPART (Solar Powered Airship Research Team) is a student-run technical team at IIT Bombay, founded in 2021 by a group of students who shared one common interest - building solar-powered airships. We sit under the ITC (Institute Technical Council) of IIT Bombay's Gymkhana - a community of engineers and relentless problem-solvers who share one obsession - making sustainable air travel real.\nOur work spans aerodynamics, structural design, solar energy systems, embedded electronics and autonomous controls. Most of us had no experience with airships when we joined. We learned through hands-on work, trial and error & a lot of iteration. New members are welcomed regardless of their prior knowledge - what matters is the willingness to learn and contribute.\nWe have competed at national levels, presented our work at academic symposiums and built systems that solve real problems. But at the core, we are simply a group of students who take their work seriously and believe in what they are building.\nWe build airships from scratch as we genuinely believe the future of aviation needs to look completely different from its past.",
+    "contact_email": "23b2188@iitb.ac.in",
+    "website": "https://linktr.ee/spartiitb",
+    "linkedin": "https://www.linkedin.com/company/spart-iit-bombay/",
+    "instagram": "https://www.instagram.com/spart_iitb/"
+  },
+  {
+    "name": "Team AeRoVe",
+    "match": "Team AeRoVe",
+    "short_description": "Autonomous multi-copters and fixed-wing systems for search and rescue and land mapping.",
+    "description": "Team AeRoVe aims for the skies and is on a continuous pursuit of advancing autonomous multi-copters and fixed-wing systems for search and rescue operations, agricultural land mapping n survey, etc.",
+    "contact_email": "manavparmar1405@gmail.com",
+    "website": "https://aerove-jet.vercel.app/",
+    "linkedin": "https://www.linkedin.com/company/unmesh-mashruwala-innovation-cell-iit-bombay/",
+    "instagram": "https://www.instagram.com/umic_iitb/"
+  },
+  {
+    "name": "Team TorqueX",
+    "match": "Team TorqueX",
+    "short_description": "Engine research team building a six-stroke engine and racing at Shell Eco Marathon.",
+    "description": "Team TorqueX is IIT Bombay's student engine research and IC automotive team. Comprising students from mechanical and allied engineering disciplines, the team operates at the intersection of applied thermodynamics, engine design, and competitive motorsport. In the current academic year, TorqueX is primarily focused on researching and developing a working prototype of a six-stroke internal combustion engine, which is an advanced combustion cycle with significant potential for improved thermal efficiency and reduced energy waste. Alongside this, the team maintains a competitive track, preparing for the Shell Eco Marathon with a strong emphasis on fuel economy engineering.",
+    "contact_email": "jithu.ampatt@iitb.ac.in",
+    "website": "https://torquex.tech-iitb.org/",
+    "linkedin": "https://www.linkedin.com/company/team-torquex-iit-bombay/",
+    "instagram": "https://www.instagram.com/torquex.iitb/"
+  },
+  {
+    "name": "SeDriCa",
+    "match": "SeDriCa",
+    "short_description": "30+ students working towards a level 5 autonomous vehicle for India.",
+    "description": "At SeDriCa, we are a team of 30+ like minded individuals dedicated on achieving a level 5 autonomous vehicle ringing innovation in the fields of automobiles and robotics in India. We work on cutting edge technology in the domain of Mechatronics, computer vision and localization, Motion Planning, Communication Systems and Controls, offering you the opportunity to be part of a memorable journey into the world of autonomous robotics. Joining SeDriCa means becoming part of an exciting journey into the future of autonomous robotics. We offer the opportunity to work on groundbreaking technologies, collaborate with leading experts, and contribute to the transformation of the transportation industry. Together, we are pushing the envelope in autonomous driving and creating a future where self-driving cars are not just a vision, but a reality.",
+    "contact_email": "23b0704@iitb.ac.in",
+    "website": "https://umiciitb.org/",
+    "linkedin": "https://www.linkedin.com/company/unmesh-mashruwala-innovation-cell-iit-bombay/",
+    "instagram": "https://www.instagram.com/umic_iitb/",
+    "github": "https://github.com/orgs/Innovation-Cell/teams/sedrica"
+  },
+  {
+    "name": "The Humanoid Project",
+    "match": "The Humanoid Project",
+    "short_description": "Building a fully functional humanoid robot from the ground up.",
+    "description": "The Humanoid Project is a student-led robotics initiative at IIT Bombay focused on building a fully functional humanoid robot from the ground up. Our current scope spans SLAM and autonomous navigation, speech interaction, and embodied control, with the robot's body already built and a 5-DOF robotic arm currently under development. The team brings together expertise across GPU/CUDA programming, reinforcement learning, mechanical design, and robotics simulation to push toward a capable, real-world humanoid platform.",
+    "contact_email": "ksrikrishanm2020@gmail.com",
+    "linkedin": "https://www.linkedin.com/company/the-humanoid-project-iitb/",
+    "github": "https://github.com/Sarabhai-Systems"
+  },
+  {
+    "name": "Team Zero Waste",
+    "match": "Team Zero Waste",
+    "short_description": "Engineering smarter waste management, including SORT, an automated waste segregation system.",
+    "description": "Team Zero Waste is IIT Bombay's student-led technical sustainability team focused on engineering innovative solutions for smarter waste management. The team combines research, design, and technology to tackle real-world waste challenges through projects such as SORT, an automated waste segregation system. Alongside developing technical solutions, the team collaborates with campus stakeholders to promote sustainable practices and bridge the gap between innovation and implementation.",
+    "contact_email": "23b4206@iitb.ac.in",
+    "website": "https://sites.google.com/view/teamzerowasteiitb/home",
+    "linkedin": "https://www.linkedin.com/company/team-zero-waste-iit-bombay1/",
+    "instagram": "https://www.instagram.com/zerowaste_iitb/",
+    "github": "https://github.com/TeamZeroWaste"
+  }
+]

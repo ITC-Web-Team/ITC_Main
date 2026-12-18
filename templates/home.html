@@ -92,31 +92,6 @@ and technical growth{% endblock %} {% block content %}
             class="absolute inset-0 bg-gradient-to-r from-blue-500 via-blue-400 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
           ></div>
         </a>
-
-        <!-- Gradient Button -->
-        <a
-          href="{% url 'otherbodies_list' %}"
-          class="group relative inline-flex items-center justify-center px-8 py-4 overflow-hidden rounded-xl bg-gradient-to-r from-purple-600 via-blue-500 to-purple-600 bg-size-200 bg-pos-0 transition-all duration-500 hover:bg-pos-100 hover:scale-105 shadow-[0_5px_15px_rgba(147,51,234,0.35)] hover:shadow-[0_8px_25px_rgba(147,51,234,0.45)]"
-        >
-          <span
-            class="relative flex items-center text-white text-lg font-semibold"
-          >
-            Communities
-            <svg
-              class="w-5 h-5 ml-2 transform transition-transform group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M13 7l5 5m0 0l-5 5m5-5H6"
-              />
-            </svg>
-          </span>
-        </a>
       </div>
     </div>
 
@@ -274,25 +249,48 @@ and technical growth{% endblock %} {% block content %}
       </div>
       {% endif %}
 
-      <!-- Communities -->
-      {% if communities %}
-      <div class="mb-16">
-        <h3 class="text-2xl font-bold mb-8 text-pink-400">Communities</h3>
+      <!-- Competition Teams -->
+      {% if competition_teams %}
+      <div class="mb-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-8">
+          <h3 class="text-2xl font-bold text-pink-400">Competition Teams</h3>
+          <a
+            href="{% url 'techteam_list' %}#competition-teams"
+            class="text-sm text-gray-300 hover:text-pink-400 transition-colors"
+          >
+            About the teams
+          </a>
+        </div>
         <div
           class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-6"
         >
-          {% for community in communities %}
-          <a href="{% url 'body_detail' community.name %}" class="group">
+          {% for team in competition_teams %}
+          <a
+            href="{% url 'techteam_list' %}#competition-teams"
+            class="group"
+            title="{{ team.name }}"
+          >
             <div
               class="aspect-square bg-slate-800/50 rounded-xl p-3 backdrop-blur-md border border-slate-700/50 transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-pink-500/10"
             >
+              {% if team.get_logo_url %}
               <img
-                src="{{ community.logo.url }}"
-                alt="{{ community.name }} logo"
+                src="{{ team.get_logo_url }}"
+                alt="{{ team.name }} logo"
                 class="w-full h-full object-contain transition-opacity group-hover:opacity-80"
                 loading="lazy"
               />
+              {% else %}
+              <div
+                class="w-full h-full flex items-center justify-center text-xl font-bold text-gray-300"
+              >
+                {{ team.name|slice:":2" }}
+              </div>
+              {% endif %}
             </div>
+            <p class="mt-2 text-xs text-center text-gray-300 group-hover:text-pink-400 transition-colors">
+              {{ team.name }}
+            </p>
           </a>
           {% endfor %}
         </div>

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "IITB Quant Team",
+    "focus": "Quantitative finance and trading competitions",
+    "club_match": "Quant Club",
+    "priority": 1
+  },
+  {
+    "name": "IITB AI-ML Team",
+    "focus": "AI/ML competitions and hackathons",
+    "club_match": "Web and Coding",
+    "priority": 2
+  },
+  {
+    "name": "IITB Breachers",
+    "focus": "Cybersecurity capture-the-flag (CTF) competitions",
+    "club_match": "Cyber",
+    "priority": 3
+  },
+  {
+    "name": "Team Endeavour",
+    "focus": "National and international Robowars competitions",
+    "club_match": "Tinkerers",
+    "logo": "team-endeavour.png",
+    "priority": 4
+  }
+]

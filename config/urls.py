@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include
-from .views import home, clubs_list, techteam_list, otherbodies_list, body_detail, portal_list, achievement_list, achievement_detail, halloffame, contact
+from .views import home, clubs_list, techteam_list, otherbodies_list, body_detail, portal_list, achievement_list, achievement_detail, halloffame, contact, events, team
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
@@ -26,6 +26,8 @@ urlpatterns = [
     path('techteam/', techteam_list, name='techteam_list'),
     path('otherbodies/', otherbodies_list, name='otherbodies_list'),
     path('bodies/<str:name>/', body_detail, name='body_detail'),
+    path('events/', events, name='events'),
+    path('team/', team, name='team'),
     path('portals/', portal_list, name='portal_list'),
     path('achievements/', achievement_list, name='achievement_list'),
     path('achievement/<str:name>/', achievement_detail, name='achievement_detail'),

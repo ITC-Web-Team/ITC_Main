@@ -103,6 +103,23 @@ Ensure you have the following installed:
     python manage.py migrate
     ```
 
+### Loading the event, team and tech team data
+
+The Events calendar, Team page, tech team details and competition teams are filled from
+JSON files in `config/fixtures/`. After running the migrations, load them with:
+
+```bash
+python manage.py load_events
+python manage.py load_team
+python manage.py load_techteams --dry-run   # preview, then run again without the flag
+python manage.py load_techteams
+python manage.py load_competitionteams --dry-run
+python manage.py load_competitionteams
+```
+
+All of them are safe to re-run. None of them overwrites uploaded logos or photos. Edit
+anything afterwards in the admin (Events, Team members, Competition teams, Bodies).
+
 ### Running Locally
 
 1. Compile Tailwind CSS:

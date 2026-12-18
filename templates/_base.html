@@ -182,11 +182,18 @@
                 Tech Teams
               </button>
             </a>
-            <a href="{% url 'otherbodies_list' %}" class="nav-link">
+            <a href="{% url 'events' %}" class="nav-link">
               <button
                 class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
               >
-                Communities
+                Events
+              </button>
+            </a>
+            <a href="{% url 'team' %}" class="nav-link">
+              <button
+                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
+              >
+                Team
               </button>
             </a>
             <a href="{% url 'portal_list' %}" class="nav-link">
@@ -274,9 +281,14 @@
                   Tech Teams
                 </button>
               </a>
-              <a href="{% url 'otherbodies_list' %}" class="nav-link">
+              <a href="{% url 'events' %}" class="nav-link">
                 <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Communities
+                  Events
+                </button>
+              </a>
+              <a href="{% url 'team' %}" class="nav-link">
+                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
+                  Team
                 </button>
               </a>
               <a href="{% url 'portal_list' %}" class="nav-link">

@@ -14,6 +14,20 @@ Student Organizations' }}{% endblock %} {% block content %}
       {{ type }}
     </h1>
 
+    {% if competition_teams %}
+    <div class="text-center -mt-8 mb-16">
+      <a
+        href="#competition-teams"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-700/50 bg-slate-800/50 text-sm font-medium text-gray-200 hover:text-pink-400 hover:border-pink-500/40 transition-colors"
+      >
+        Competition Teams
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </a>
+    </div>
+    {% endif %}
+
     <!-- Bodies Grid -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {% for body in bodies %}
@@ -39,6 +53,78 @@ Student Organizations' }}{% endblock %} {% block content %}
       </a>
       {% endfor %}
     </div>
+
+    {% if competition_teams %}
+    <!-- Competition Teams -->
+    <div id="competition-teams" class="mt-24 scroll-mt-28">
+      <h2
+        class="text-3xl md:text-4xl font-bold text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400"
+      >
+        Competition Teams
+      </h2>
+      <p class="text-gray-300 text-center max-w-3xl mx-auto mb-12">
+        Year-round squads launched under ITC to compete at the national and
+        international level, backed with resources, registration and travel
+        funding. Each team recruits through the club that shares its focus.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for team in competition_teams %}
+        {% if team.apply_link or team.website %}
+        <a
+          href="{% if team.apply_link %}{{ team.apply_link }}{% else %}{{ team.website }}{% endif %}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-6 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/10"
+        >
+        {% else %}
+        <div
+          class="group flex flex-col bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10"
+        >
+        {% endif %}
+          <div class="flex items-center gap-4 mb-4">
+            {% if team.get_logo_url %}
+            <img
+              src="{{ team.get_logo_url }}"
+              alt="{{ team.name }} logo"
+              class="w-20 h-20 rounded-xl object-cover"
+            />
+            {% else %}
+            <div
+              class="w-20 h-20 rounded-xl bg-slate-700/50 flex items-center justify-center text-2xl font-bold text-gray-300"
+            >
+              {{ team.name|slice:":2" }}
+            </div>
+            {% endif %}
+            <h3
+              class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors"
+            >
+              {{ team.name }}
+            </h3>
+          </div>
+          <p class="text-gray-300 text-sm">{{ team.focus }}</p>
+          {% if team.recruiting_club %}
+          <div class="mt-auto pt-6">
+            <div class="flex items-center gap-3 border-t border-slate-700/50 pt-4">
+              {% if team.recruiting_club.logo %}
+              <img
+                src="{{ team.recruiting_club.logo.url }}"
+                alt=""
+                class="w-8 h-8 rounded-lg object-cover"
+                loading="lazy"
+              />
+              {% endif %}
+              <p class="text-xs text-gray-400 leading-tight">
+                Recruitment by
+                <span class="block text-sm font-medium text-gray-200">{{ team.recruiting_club.name }}</span>
+              </p>
+            </div>
+          </div>
+          {% endif %}
+        {% if team.apply_link or team.website %}</a>{% else %}</div>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}
