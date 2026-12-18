@@ -170,12 +170,9 @@
       .icon-btn:hover { border-color: rgba(167, 139, 250, 0.55); background: rgba(139, 92, 246, 0.15); color: #fff; }
 
 
-      /* Nebula background: pre-rendered still for everyone, live Spline scene on capable devices */
+      /* Nebula background: a pre-rendered still, slowly drifting */
       .nebula-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
       .nebula-still { position: absolute; inset: -4%; background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 0.5; animation: nebula-drift 40s ease-in-out infinite alternate; }
-      .nebula-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.8s ease; }
-      .nebula-bg.is-live .nebula-canvas { opacity: 0.5; }
-      .nebula-bg.is-live .nebula-still { opacity: 0; transition: opacity 1.8s ease; }
       /* Dark veil so text sitting straight on the background stays readable */
       .nebula-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 4, 13, 0.58) 0%, rgba(7, 4, 13, 0.74) 45%, rgba(7, 4, 13, 0.88) 100%); }
       @keyframes nebula-drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.12) translate(-1.5%, 1.5%); } }
@@ -482,7 +479,6 @@
         });
       });
     </script>
-    <script src="{% static 'js/nebula.js' %}?v=1" data-runtime="{% static 'js/spline-runtime.js' %}?v=1" defer></script>
     <script src="{% static 'js/robot.js' %}?v=1" data-logo="{% static 'img/itc-logo.png' %}"></script>
   </body>
 </html>
