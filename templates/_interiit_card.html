@@ -1,0 +1,55 @@
+<article class="card overflow-hidden">
+  <div class="grid lg:grid-cols-2">
+    <div class="flex flex-col gap-8 border-b border-violet-300/15 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+      <div class="flex items-center gap-5">
+        {% if interiit.logo %}
+        <img src="{{ interiit.logo.url }}" alt="" class="h-16 w-16 shrink-0 rounded-xl border border-violet-300/15 object-cover sm:h-20 sm:w-20" />
+        {% endif %}
+        <div>
+          <h3 class="text-2xl font-semibold leading-tight text-white sm:text-3xl">{{ interiit.title }}</h3>
+          {% if interiit.subtitle %}<p class="mt-1 text-sm muted sm:text-base">{{ interiit.subtitle }}</p>{% endif %}
+        </div>
+      </div>
+
+      <dl class="grid grid-cols-3 divide-x divide-violet-300/15 rounded-xl border border-violet-300/15">
+        <div class="px-4 py-5 text-center">
+          <dd class="text-3xl font-semibold tabular-nums text-white sm:text-4xl">{{ interiit.gold|default:0 }}</dd>
+          <dt class="mt-1.5 inline-flex items-center gap-1.5 text-xs muted"><span class="h-2 w-2 rounded-full" style="background:#E3BE5B"></span>Gold</dt>
+        </div>
+        <div class="px-4 py-5 text-center">
+          <dd class="text-3xl font-semibold tabular-nums text-white sm:text-4xl">{{ interiit.silver|default:0 }}</dd>
+          <dt class="mt-1.5 inline-flex items-center gap-1.5 text-xs muted"><span class="h-2 w-2 rounded-full" style="background:#C5CBD3"></span>Silver</dt>
+        </div>
+        <div class="px-4 py-5 text-center">
+          <dd class="text-3xl font-semibold tabular-nums text-white sm:text-4xl">{{ interiit.bronze|default:0 }}</dd>
+          <dt class="mt-1.5 inline-flex items-center gap-1.5 text-xs muted"><span class="h-2 w-2 rounded-full" style="background:#C48A5A"></span>Bronze</dt>
+        </div>
+      </dl>
+
+      {% if interiit.description %}<p class="text-sm leading-relaxed muted sm:text-base">{{ interiit.description }}</p>{% endif %}
+    </div>
+
+    <div class="p-6 sm:p-8">
+      {% if problemstatements %}
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-violet-300/15 text-xs" style="color: rgba(221, 214, 254, 0.5)">
+            <th class="pb-3 font-medium">Problem statement</th>
+            <th class="pb-3 text-right font-medium">Position</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-violet-300/10">
+          {% for problem in problemstatements %}
+          <tr>
+            <td class="py-3 pr-4" style="color: rgba(237, 233, 254, 0.85)">{{ problem.title }}</td>
+            <td class="py-3 text-right font-medium text-white">{{ problem.position }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="text-sm" style="color: rgba(221, 214, 254, 0.45)">Results will be added soon.</p>
+      {% endif %}
+    </div>
+  </div>
+</article>

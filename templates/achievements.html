@@ -1,164 +1,45 @@
-{% extends '_base.html' %}
-
-{% block title %}Achievements | IITB Tech Council{% endblock %}
-
-{% block content %}
-<div class="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
-    <!-- Header -->
-    <h1 class="text-4xl md:text-6xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-      Achievements
-    </h1>
-
-    <!-- Filter Section -->
-    <div class="max-w-md mx-auto mb-12">
+{% extends '_base.html' %} {% block title %}Achievements | IITB Tech Council{% endblock %} {% block description %}Competition wins, research milestones and other results from the clubs and teams at IIT Bombay, year by year.{% endblock %} {% block content %}
+<div class="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+  <header class="mb-12 max-w-3xl">
+    <h1 class="page-title">Achievements</h1>
+    <p class="page-lead">Competition wins, research milestones and other results from our clubs and teams, year by year.</p>
+    <form action="{% url 'achievement_list' %}" method="get" class="mt-8 max-w-xs">
+      <label for="body-filter" class="sr-only">Filter by club or team</label>
       <div class="relative">
-        <form
-          id="filterForm"
-          action="{% url 'achievement_list' %}"
-          method="get"
-          class="bg-slate-800/50 backdrop-blur-md rounded-xl border border-slate-700/50"
+        <select
+          id="body-filter"
+          name="body"
+          onchange="this.form.submit()"
+          class="card w-full cursor-pointer appearance-none py-3 pl-5 pr-11 text-sm text-white outline-none"
+          style="border-radius: 9999px"
         >
-          <input
-            type="hidden"
-            id="selectedBody"
-            name="body"
-            value="{{ selected_body }}"
-          />
-          <button
-            id="dropdownButton"
-            type="button"
-            class="w-full px-6 py-4 text-left text-lg font-medium text-gray-200 hover:text-white transition-colors flex justify-between items-center"
-          >
-            <span id="dropdownText">
-              {% if selected_body %}{{ selected_body }}{% else %}All Bodies{% endif %}
-            </span>
-            <svg
-              class="w-5 h-5 transition-transform duration-300"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </button>
-        </form>
-
-        <!-- Dropdown -->
-        <div
-          id="dropdown"
-          class="hidden absolute left-0 right-0 z-[100] mt-2 bg-slate-800 border border-slate-700 rounded-xl shadow-xl"
-        >
-          <ul class="py-2 max-h-60 overflow-y-auto">
-            <li>
-              <a
-                href="#"
-                class="block px-6 py-3 text-gray-200 hover:bg-slate-700 transition-colors"
-                data-value=""
-              >
-                All Bodies
-              </a>
-            </li>
-            {% for body in bodylist %}
-            <li>
-              <a
-                href="#"
-                class="block px-6 py-3 text-gray-200 hover:bg-slate-700 transition-colors"
-                data-value="{{ body.name }}"
-              >
-                {{ body.name }}
-              </a>
-            </li>
-            {% endfor %}
-          </ul>
-        </div>
+          <option value="">All clubs and teams</option>
+          {% for body in bodylist %}
+          <option value="{{ body.name }}" {% if body.name == selected_body %}selected{% endif %}>{{ body.name }}</option>
+          {% endfor %}
+        </select>
+        <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2" style="color:#c4b5fd" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 9l6 6 6-6" /></svg>
       </div>
-    </div>
+      <noscript><button type="submit" class="btn btn-outline mt-3">Apply filter</button></noscript>
+    </form>
+  </header>
 
-    <!-- Achievements List -->
-    {% if achievements_by_year %}
-      {% for year, achievements in achievements_by_year.items %}
-        <div class="mb-16">
-          <h2 class="text-3xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400">
-            {{ year }}
-          </h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {% for achievement in achievements %}
-              <div class="group bg-slate-800/50 backdrop-blur-md rounded-xl border border-slate-700/50 p-6 transition-all duration-300 hover:scale-102 hover:shadow-lg hover:shadow-blue-500/10">
-                <div class="flex items-start gap-6">
-                  <a href="{% url 'body_detail' achievement.body.name %}" class="flex-shrink-0">
-                    <img
-                      class="w-16 h-16 rounded-xl object-cover transition-transform duration-300 group-hover:scale-110"
-                      src="{{ achievement.body.logo.url }}"
-                      alt="{{ achievement.body.name }} logo"
-                    />
-                  </a>
-                  <div class="flex-1">
-                    <h3 class="text-xl font-semibold mb-2 text-white group-hover:text-blue-400 transition-colors">
-                      {{ achievement.title }}
-                    </h3>
-                    <p class="text-gray-300 mb-3">{{ achievement.description }}</p>
-                    <p class="text-sm text-gray-400">
-                      {{ achievement.date|date:"F d, Y" }}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            {% endfor %}
-          </div>
-        </div>
-      {% endfor %}
-    {% else %}
-      <div class="text-center py-12">
-        <p class="text-xl text-gray-400">No achievements found.</p>
+  {% if achievements_by_year %}
+  <div class="space-y-16">
+    {% for year, achievements in achievements_by_year.items %}
+    <section>
+      <div class="mb-6 flex items-baseline gap-4 border-b border-violet-300/15 pb-4">
+        <h2 class="section-title tabular-nums">{{ year }}</h2>
+        <span class="text-sm muted">{{ achievements|length }} achievement{{ achievements|length|pluralize }}</span>
       </div>
-    {% endif %}
+      <div class="grid gap-5 md:grid-cols-2">
+        {% for achievement in achievements %}{% include '_achievement_card.html' %}{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
   </div>
+  {% else %}
+  <p class="card mx-auto max-w-md p-8 text-center muted">No achievements found for this selection.</p>
+  {% endif %}
 </div>
-
-<script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const dropdownButton = document.getElementById("dropdownButton");
-    const dropdown = document.getElementById("dropdown");
-    const dropdownText = document.getElementById("dropdownText");
-    const filterForm = document.getElementById("filterForm");
-    const selectedBodyInput = document.getElementById("selectedBody");
-
-    // Prevent form submission on button click
-    dropdownButton.addEventListener("click", function (e) {
-      e.preventDefault();
-      dropdown.classList.toggle("hidden");
-      this.querySelector("svg").classList.toggle("rotate-180");
-    });
-
-    // Close dropdown when clicking outside
-    document.addEventListener("click", function (event) {
-      if (
-        !dropdownButton.contains(event.target) &&
-        !dropdown.contains(event.target)
-      ) {
-        dropdown.classList.add("hidden");
-        dropdownButton.querySelector("svg").classList.remove("rotate-180");
-      }
-    });
-
-    // Handle dropdown item selection
-    dropdown.querySelectorAll("a").forEach((item) => {
-      item.addEventListener("click", function (e) {
-        e.preventDefault();
-        const selectedValue = this.getAttribute("data-value");
-        dropdownText.textContent = this.textContent.trim();
-        selectedBodyInput.value = selectedValue;
-        dropdown.classList.add("hidden");
-        dropdownButton.querySelector("svg").classList.remove("rotate-180");
-        filterForm.submit();
-      });
-    });
-  });
-</script>
 {% endblock %}

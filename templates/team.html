@@ -1,79 +1,16 @@
-{% extends '_base.html' %} {% load static %} {% block title %}{{ seo_title|default:'Team' }}{% endblock %} {% block description %}{{ seo_description }}{% endblock %} {% block content %}
-<div
-  class="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900"
->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
-    <!-- Header -->
-    <h1
-      class="text-4xl md:text-6xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400"
-    >
-      Team
-    </h1>
-    <p class="text-gray-300 text-center max-w-2xl mx-auto mb-16">
-      The managers and nominees running our clubs and technical teams at IIT
-      Bombay.
-    </p>
-
-    <!-- Members Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-      {% for member in members %}
-      <div
-        class="group bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-6 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/10"
-      >
-        <div class="flex flex-col items-center text-center">
-          <div class="w-32 h-32 mb-4 rounded-2xl overflow-hidden bg-slate-700/50">
-            {% if member.image %}
-            <img
-              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
-              src="{{ member.image.url }}"
-              alt="Profile picture of {{ member.name }}"
-              loading="lazy"
-            />
-            {% else %}
-            <div class="w-full h-full flex items-center justify-center text-3xl font-bold text-gray-300">
-              {{ member.name|slice:":1" }}
-            </div>
-            {% endif %}
-          </div>
-          <h2 class="text-xl font-bold text-white mb-1">{{ member.name }}</h2>
-          {% if member.post %}
-          <p class="text-blue-400 font-medium">{{ member.post }}</p>
-          {% endif %}
-        </div>
-
-        {% if member.email %}
-        <div class="mt-5 flex items-center justify-center gap-2 text-gray-300 hover:text-blue-400 transition-colors">
-          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            />
-          </svg>
-          <a href="mailto:{{ member.email }}" class="text-sm truncate">{{ member.email }}</a>
-        </div>
-        {% endif %}
-
-        {% if member.linkedin or member.instagram %}
-        <div class="mt-5 flex justify-center gap-4">
-          {% if member.linkedin %}
-          <a href="{{ member.linkedin }}" target="_blank" rel="noopener noreferrer" class="transform transition-transform hover:scale-110">
-            <img src="{% static 'img/linkedin.png' %}" alt="LinkedIn" class="w-8 h-8 opacity-80 hover:opacity-100" />
-          </a>
-          {% endif %}
-          {% if member.instagram %}
-          <a href="{{ member.instagram }}" target="_blank" rel="noopener noreferrer" class="transform transition-transform hover:scale-110">
-            <img src="{% static 'img/instagram.png' %}" alt="Instagram" class="w-8 h-8 opacity-80 hover:opacity-100" />
-          </a>
-          {% endif %}
-        </div>
-        {% endif %}
-      </div>
-      {% empty %}
-      <p class="col-span-full text-center text-gray-400">No team members yet.</p>
-      {% endfor %}
-    </div>
+{% extends '_base.html' %} {% block title %}{{ seo_title|default:'Team' }}{% endblock %} {% block description %}{{ seo_description }}{% endblock %} {% block content %}
+<div class="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+  {% include '_page_header.html' with title='Team' description='The managers and nominees running our clubs and technical teams at IIT Bombay.' %}
+  <div class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+    {% for member in members %}
+      {% if member.image %}
+        {% include '_person_card.html' with photo=member.image.url name=member.name role=member.post email=member.email linkedin=member.linkedin instagram=member.instagram %}
+      {% else %}
+        {% include '_person_card.html' with photo='' name=member.name role=member.post email=member.email linkedin=member.linkedin instagram=member.instagram %}
+      {% endif %}
+    {% empty %}
+    <p class="card col-span-full p-8 text-center muted">No team members yet.</p>
+    {% endfor %}
   </div>
 </div>
 {% endblock %}

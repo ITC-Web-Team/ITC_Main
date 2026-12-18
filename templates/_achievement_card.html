@@ -1,0 +1,12 @@
+<article class="card flex flex-col p-6">
+  <div class="flex items-start gap-4">
+    {% include '_logo_tile.html' with src=achievement.body.get_logo_url name=achievement.body.name cls='h-11 w-11 rounded-lg text-sm' %}
+    <div class="min-w-0">
+      <h3 class="text-base font-semibold leading-snug text-white sm:text-lg">{{ achievement.title }}</h3>
+      {% if achievement.description %}<p class="mt-2 text-sm leading-relaxed muted">{{ achievement.description }}</p>{% endif %}
+    </div>
+  </div>
+  <p class="mt-auto pt-5 text-xs" style="color: rgba(221, 214, 254, 0.45)">
+    {% if achievement.date %}{{ achievement.date|date:"F j, Y" }}{% endif %}{% if achievement.date and achievement.body %}  ·  {% endif %}{{ achievement.body.name }}
+  </p>
+</article>

@@ -1,0 +1,11 @@
+<a href="{% url 'body_detail' body.name %}" class="card group flex flex-col p-6 hover:-translate-y-0.5">
+  <div class="flex items-center gap-4">
+    {% include '_logo_tile.html' with src=body.get_logo_url name=body.name cls='h-14 w-14 rounded-xl text-lg' %}
+    <h2 class="text-lg font-semibold leading-snug text-white">{{ body.name }}</h2>
+  </div>
+  <p class="mt-5 line-clamp-3 text-sm leading-relaxed muted">{{ body.short_description }}</p>
+  <span class="link mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium">
+    View details
+    <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 12h14M13 6l6 6-6 6" /></svg>
+  </span>
+</a>

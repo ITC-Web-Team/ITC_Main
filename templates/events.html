@@ -1,32 +1,21 @@
 {% extends '_base.html' %} {% block title %}{{ seo_title|default:'Events' }}{% endblock %} {% block description %}{{ seo_description }}{% endblock %} {% block content %}
-<div
-  class="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900"
->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
-    <!-- Header -->
-    <h1
-      class="text-4xl md:text-6xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400"
-    >
-      Events
-    </h1>
-    <p class="text-gray-300 text-center max-w-2xl mx-auto mb-12">
-      Workshops, sessions, competitions and more from every club, in one
-      calendar.
-    </p>
+<div>
+  <div class="mx-auto max-w-7xl px-4 pt-28 pb-20 sm:px-6 lg:px-8">
+    {% include '_page_header.html' with title='Events' description='Workshops, sessions, competitions and more from every club, in one calendar.' %}
 
     <!-- Club filter (the dot colour is the club's colour on the calendar) -->
     {% if clubs %}
-    <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-2 mb-8 sm:flex-wrap sm:justify-center sm:overflow-visible">
+    <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-2 mb-8 sm:flex-wrap sm:overflow-visible">
       <a
         href="?month={{ month_param }}"
-        class="shrink-0 inline-flex items-center rounded-full border px-4 py-1.5 text-sm font-medium transition-colors {% if not selected_club %}bg-blue-600 border-blue-500 text-white{% else %}bg-slate-800/50 border-slate-700/50 text-gray-300 hover:text-white hover:border-slate-500{% endif %}"
+        class="pill {% if not selected_club %}pill-active{% endif %}"
       >
         All
       </a>
       {% for club in clubs %}
       <a
         href="?month={{ month_param }}&club={{ club.name|urlencode }}"
-        class="shrink-0 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors {% if selected_club == club.name %}bg-blue-600 border-blue-500 text-white{% else %}bg-slate-800/50 border-slate-700/50 text-gray-300 hover:text-white hover:border-slate-500{% endif %}"
+        class="pill {% if selected_club == club.name %}pill-active{% endif %}"
       >
         <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="{{ club.dot }}"></span>
         {{ club.name }}
@@ -38,13 +27,13 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start">
       <!-- Calendar -->
       <div
-        class="bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-4 sm:p-6 lg:sticky lg:top-28"
+        class="card p-4 sm:p-6 lg:sticky lg:top-28"
       >
         <div class="flex items-center justify-between mb-6">
           <a
             href="?month={{ prev_month }}{% if selected_club %}&club={{ selected_club|urlencode }}{% endif %}"
             aria-label="Previous month"
-            class="p-2 rounded-full border border-slate-700/50 hover:bg-slate-700/50 transition-colors"
+            class="p-2 rounded-full border border-violet-300/20 hover:bg-violet-500/15 transition-colors"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -52,14 +41,14 @@
           </a>
           <div class="text-center">
             <h2 class="text-xl sm:text-2xl font-bold text-white">{{ month_label }}</h2>
-            <p class="text-sm text-gray-400">
+            <p class="text-sm muted">
               {{ event_count }} event{{ event_count|pluralize }}
             </p>
           </div>
           <a
             href="?month={{ next_month }}{% if selected_club %}&club={{ selected_club|urlencode }}{% endif %}"
             aria-label="Next month"
-            class="p-2 rounded-full border border-slate-700/50 hover:bg-slate-700/50 transition-colors"
+            class="p-2 rounded-full border border-violet-300/20 hover:bg-violet-500/15 transition-colors"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -69,17 +58,17 @@
 
         <div class="grid grid-cols-7 gap-1 sm:gap-2">
           {% for day in weekdays %}
-          <div class="pb-2 text-center text-xs font-medium text-gray-400">{{ day }}</div>
+          <div class="pb-2 text-center text-xs font-medium muted">{{ day }}</div>
           {% endfor %}
           {% for week in weeks %}{% for cell in week %}
           {% if not cell.in_month %}
           <div></div>
           {% else %}
           {% if cell.count %}<a href="#day-{{ cell.date|date:'Y-m-d' }}"{% else %}<div{% endif %}
-            class="flex aspect-square flex-col items-center justify-between rounded-lg border p-1 sm:p-2 {% if cell.count %}border-slate-600 bg-slate-700/40 hover:border-blue-400 transition-colors{% else %}border-slate-700/40{% endif %}"
+            class="flex aspect-square flex-col items-center justify-between rounded-lg border p-1 sm:p-2 {% if cell.count %}border-violet-400/40 bg-violet-500/15 hover:border-violet-300 transition-colors{% else %}border-violet-300/10{% endif %}"
           >
             <span
-              class="text-xs sm:text-sm font-medium {% if cell.is_today %}rounded-full bg-blue-600 px-1.5 text-white{% elif cell.count %}text-white{% else %}text-gray-500{% endif %}"
+              class="text-xs sm:text-sm font-medium {% if cell.is_today %}rounded-full bg-violet-600 px-1.5 text-white{% elif cell.count %}text-white{% else %}muted{% endif %}"
             >
               {{ cell.date.day }}
             </span>
@@ -88,7 +77,7 @@
               {% for dot in cell.dots %}
               <span class="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full" style="{{ dot }}"></span>
               {% endfor %}
-              {% if cell.extra %}<span class="text-[9px] text-gray-400">+{{ cell.extra }}</span>{% endif %}
+              {% if cell.extra %}<span class="text-[9px] muted">+{{ cell.extra }}</span>{% endif %}
             </span>
             {% endif %}
           {% if cell.count %}</a>{% else %}</div>{% endif %}
@@ -102,29 +91,29 @@
         {% for day in agenda %}
         <div
           id="day-{{ day.date|date:'Y-m-d' }}"
-          class="scroll-mt-28 bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-5 [&:target]:border-blue-500"
+          class="scroll-mt-28 card p-5 [&:target]:border-violet-400"
         >
-          <h3 class="text-lg font-bold text-blue-400 mb-4">
+          <h3 class="text-lg font-bold mb-4" style="color:#c4b5fd">
             {{ day.date|date:"l, j F" }}
           </h3>
           <ul class="space-y-3">
             {% for item in day.items %}
-            <li class="rounded-xl border border-slate-700/50 bg-slate-900/40 p-4">
+            <li class="rounded-xl border border-violet-300/15 bg-black/20 p-4">
               <div class="flex items-start justify-between gap-3">
                 <h4 class="font-semibold text-white">{{ item.event.name }}</h4>
                 {% if item.event.date_label %}
-                <span class="shrink-0 text-xs text-gray-400">{{ item.event.date_label }}</span>
+                <span class="shrink-0 text-xs muted">{{ item.event.date_label }}</span>
                 {% endif %}
               </div>
               {% if item.event.time or item.event.venue %}
-              <p class="mt-1 text-xs text-gray-400">
+              <p class="mt-1 text-xs muted">
                 {{ item.event.time }}{% if item.event.time and item.event.venue %} · {% endif %}{{ item.event.venue }}
               </p>
               {% endif %}
               {% if item.clubs %}
               <div class="mt-3 flex flex-wrap gap-2">
                 {% for club in item.clubs %}
-                <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-700/50 bg-slate-800/60 px-2 py-1 text-xs text-gray-300">
+                <span class="inline-flex items-center gap-1.5 chip">
                   <span class="h-2.5 w-2.5 rounded-full" style="{{ club.dot }}"></span>
                   {{ club.name }}
                 </span>
@@ -137,28 +126,28 @@
         </div>
         {% empty %}
         {% if not ongoing %}
-        <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-6 text-center text-gray-400">
+        <div class="card p-6 text-center muted">
           No events in {{ month_label }}{% if selected_club %} for {{ selected_club }}{% endif %}.
         </div>
         {% endif %}
         {% endfor %}
 
         {% if ongoing %}
-        <div class="bg-slate-800/50 backdrop-blur-md rounded-2xl border border-slate-700/50 p-5">
-          <h3 class="text-lg font-bold text-purple-400 mb-4">Ongoing and multi-week</h3>
+        <div class="card p-5">
+          <h3 class="text-lg font-bold text-white mb-4">Ongoing and multi-week</h3>
           <ul class="space-y-3">
             {% for item in ongoing %}
-            <li class="rounded-xl border border-slate-700/50 bg-slate-900/40 p-4">
+            <li class="rounded-xl border border-violet-300/15 bg-black/20 p-4">
               <div class="flex items-start justify-between gap-3">
                 <h4 class="font-semibold text-white">{{ item.event.name }}</h4>
                 {% if item.event.date_label %}
-                <span class="shrink-0 text-xs text-gray-400">{{ item.event.date_label }}</span>
+                <span class="shrink-0 text-xs muted">{{ item.event.date_label }}</span>
                 {% endif %}
               </div>
               {% if item.clubs %}
               <div class="mt-3 flex flex-wrap gap-2">
                 {% for club in item.clubs %}
-                <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-700/50 bg-slate-800/60 px-2 py-1 text-xs text-gray-300">
+                <span class="inline-flex items-center gap-1.5 chip">
                   <span class="h-2.5 w-2.5 rounded-full" style="{{ club.dot }}"></span>
                   {{ club.name }}
                 </span>

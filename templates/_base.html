@@ -66,309 +66,238 @@
 
     <title>{% block title %}IITB Tech Council{% endblock %}</title>
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="{% static 'src/output.css' %}" />
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
+      /* ── Theme: purple, matching the 3D website ───────────────────────── */
+      :root {
+        --ink: #f0f0f5;
+        --lavender: #c4b5fd;
+        --violet: #8b5cf6;
+      }
+      html { background: #07040d; scroll-behavior: smooth; }
       body {
-        background-color: #0F172A;
-        color: #F3F4F6;
+        font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: var(--ink);
+        background: transparent;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
-
-      .nav-link button {
-        position: relative;
-        transition: all 0.3s ease;
-      }
-
-      .nav-link button::after {
+      /* The gradient sits on a fixed layer, so it stays put on phones too
+         (background-attachment: fixed is unreliable on iOS). */
+      body::before {
         content: '';
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        width: 0;
-        height: 2px;
-        background-color: #3B82F6;
-        transition: all 0.3s ease;
-        transform: translateX(-50%);
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(60rem 38rem at 12% -6%, rgba(124, 58, 237, 0.42), transparent 62%),
+          radial-gradient(52rem 36rem at 105% 14%, rgba(91, 33, 182, 0.42), transparent 60%),
+          radial-gradient(48rem 32rem at -5% 102%, rgba(109, 40, 217, 0.30), transparent 62%),
+          linear-gradient(180deg, #0d071b 0%, #08040f 55%, #05030a 100%);
       }
+      h1, h2, h3, h4 { font-family: 'Outfit', 'Inter', system-ui, sans-serif; letter-spacing: -0.025em; }
+      ::selection { background: rgba(139, 92, 246, 0.35); color: #fff; }
 
-      .nav-link button:hover::after {
-        width: 80%;
+      /* Cards */
+      .card {
+        border: 1px solid rgba(167, 139, 250, 0.2);
+        border-radius: 1rem;
+        background: linear-gradient(155deg, rgba(76, 29, 149, 0.34) 0%, rgba(24, 12, 44, 0.88) 45%, rgba(14, 8, 26, 0.92) 100%);
+        box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.06);
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
       }
+      a.card:hover, .card-link:hover {
+        border-color: rgba(167, 139, 250, 0.5);
+        box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.12), 0 12px 40px -12px rgba(91, 33, 182, 0.45);
+      }
+      .logo-tile {
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid rgba(196, 181, 253, 0.15);
+        background: rgba(139, 92, 246, 0.08);
+        display: flex; align-items: center; justify-content: center;
+        font-family: 'Outfit', sans-serif; font-weight: 600; color: rgba(221, 214, 254, 0.7);
+      }
+      .logo-tile img { width: 100%; height: 100%; object-fit: cover; }
 
-      /* Custom Scrollbar Styles */
-      /* For Webkit browsers (Chrome, Safari) */
-      ::-webkit-scrollbar {
-        width: 10px;
-        height: 10px;
-      }
+      /* Page and section headings (same layout as the 3D website) */
+      .page-title { font-size: clamp(2.5rem, 9vw, 4.5rem); font-weight: 600; line-height: 1.05; color: #fff; }
+      .page-lead { margin-top: 1rem; max-width: 42rem; font-size: 1.0625rem; line-height: 1.7; color: rgba(221, 214, 254, 0.72); }
+      .section-title { font-size: clamp(1.75rem, 6vw, 2.5rem); font-weight: 600; line-height: 1.1; color: #fff; }
+      .section-head { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(196, 181, 253, 0.15); }
+      .muted { color: rgba(221, 214, 254, 0.6); }
+      .link { color: #c4b5fd; transition: color 0.2s; }
+      .link:hover { color: #ddd6fe; }
 
-      ::-webkit-scrollbar-track {
-        background: rgba(15, 23, 42, 0.6);  /* slate-900 with opacity */
-        backdrop-filter: blur(8px);
+      /* Buttons and chips */
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        padding: 0.7rem 1.4rem; border-radius: 9999px;
+        font-size: 0.9rem; font-weight: 500; transition: background 0.2s, border-color 0.2s;
       }
+      .btn-primary { background: #7c3aed; color: #fff; }
+      .btn-primary:hover { background: #8b5cf6; }
+      .btn-outline { border: 1px solid rgba(167, 139, 250, 0.35); color: #ede9fe; }
+      .btn-outline:hover { border-color: rgba(167, 139, 250, 0.7); background: rgba(139, 92, 246, 0.12); }
+      .chip {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.2rem 0.55rem; border-radius: 0.4rem; font-size: 0.75rem;
+        border: 1px solid rgba(196, 181, 253, 0.15); background: rgba(139, 92, 246, 0.07); color: rgba(237, 233, 254, 0.8);
+      }
+      .pill {
+        display: inline-flex; align-items: center; gap: 0.5rem; flex-shrink: 0;
+        padding: 0.4rem 1rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 500;
+        border: 1px solid rgba(167, 139, 250, 0.22); background: rgba(15, 10, 26, 0.7); color: rgba(237, 233, 254, 0.78);
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .pill:hover { border-color: rgba(167, 139, 250, 0.55); color: #fff; }
+      .pill-active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+      .icon-btn {
+        display: inline-flex; height: 2.5rem; width: 2.5rem; align-items: center; justify-content: center; border-radius: 9999px;
+        border: 1px solid rgba(196, 181, 253, 0.18); color: rgba(221, 214, 254, 0.75); transition: all 0.2s;
+      }
+      .icon-btn:hover { border-color: rgba(167, 139, 250, 0.55); background: rgba(139, 92, 246, 0.15); color: #fff; }
 
-      ::-webkit-scrollbar-thumb {
-        background: rgba(51, 65, 85, 0.8);  /* slate-700 with opacity */
-        border-radius: 5px;
-        transition: background 0.3s ease;
+      /* Navigation */
+      .site-nav {
+        border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 1rem;
+        background: rgba(17, 10, 31, 0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 8px 30px rgba(10, 4, 24, 0.55);
       }
+      .nav-link-item {
+        display: block; padding: 0.55rem 0.9rem; border-radius: 0.6rem; font-size: 0.875rem; font-weight: 500;
+        color: rgba(237, 233, 254, 0.68); transition: background 0.2s, color 0.2s; white-space: nowrap;
+      }
+      .nav-link-item:hover { background: rgba(139, 92, 246, 0.16); color: #fff; }
+      .nav-link-item.is-active { background: rgba(139, 92, 246, 0.25); color: #fff; }
+      .nav-cta { background: #7c3aed; color: #fff; border-radius: 9999px; padding: 0.5rem 1.2rem; }
+      .nav-cta:hover { background: #8b5cf6; }
 
-      ::-webkit-scrollbar-thumb:hover {
-        background: rgba(71, 85, 105, 0.9);  /* slate-600 with opacity */
-      }
+      .logo-stack { display: flex; align-items: center; }
+      .logo-stack > * { border: 2px solid #1c1033; margin-left: -0.75rem; }
+      .logo-stack > *:first-child { margin-left: 0; }
 
-      /* For Firefox */
-      * {
-        scrollbar-width: thin;
-        scrollbar-color: rgba(51, 65, 85, 0.8) rgba(15, 23, 42, 0.6);
-      }
-
-      /* For tables and other elements with potential horizontal scroll */
-      .overflow-auto::-webkit-scrollbar,
-      .overflow-x-auto::-webkit-scrollbar,
-      .overflow-y-auto::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-      }
-
-      /* Hide scrollbar while maintaining functionality */
-      .scrollbar-hide {
-        -ms-overflow-style: none;  /* IE and Edge */
-        scrollbar-width: none;  /* Firefox */
-      }
-
-      .scrollbar-hide::-webkit-scrollbar {
-        display: none;  /* Chrome, Safari and Opera */
-      }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      * { scrollbar-width: thin; scrollbar-color: rgba(109, 40, 217, 0.6) rgba(10, 5, 20, 0.6); }
     </style>
   </head>
 
   <body>
-    <nav class="fixed top-4 left-4 right-4 z-50">
-      <div class="max-w-7xl mx-auto bg-slate-800/70 backdrop-blur-lg border border-slate-700/50 rounded-2xl shadow-lg">
-        <div class="flex items-center justify-between px-6 py-4">
-          <!-- Logo Section -->
-          <a href="{% url 'home' %}" class="flex items-center">
-            <img
-              src="{% static 'img/ITClogoWhite.png' %}"
-              alt="IITB Tech Council Logo"
-              class="h-10 transition-transform duration-300 hover:scale-105"
-              loading="lazy"
-            />
+    {% url 'home' as u_home %}{% url 'club_list' as u_clubs %}{% url 'techteam_list' as u_tech %}{% url 'events' as u_events %}{% url 'team' as u_team %}{% url 'portal_list' as u_portals %}{% url 'achievement_list' as u_ach %}{% url 'halloffame_list' as u_hof %}{% url 'contact' as u_contact %}
+    <header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+      <nav class="site-nav mx-auto max-w-7xl" aria-label="Main navigation">
+        <div class="flex items-center justify-between px-4 py-2.5 sm:px-5">
+          <a href="{{ u_home }}" class="flex items-center" aria-label="ITC home">
+            <img src="{% static 'img/itc-logo-nav.png' %}" alt="Institute Technical Council" class="h-9 w-auto sm:h-10" />
           </a>
 
-          <!-- Desktop Navigation -->
-          <div class="hidden lg:flex items-center space-x-1">
-            <a href="{% url 'home' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Home
-              </button>
-            </a>
-            <a href="{% url 'club_list' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Clubs
-              </button>
-            </a>
-            <a href="{% url 'techteam_list' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Tech Teams
-              </button>
-            </a>
-            <a href="{% url 'events' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Events
-              </button>
-            </a>
-            <a href="{% url 'team' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Team
-              </button>
-            </a>
-            <a href="{% url 'portal_list' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Portals
-              </button>
-            </a>
-            <a href="{% url 'achievement_list' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Achievements
-              </button>
-            </a>
-            <a href="{% url 'halloffame_list' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Hall Of Fame
-              </button>
-            </a>
-            <a href="{% url 'contact' %}" class="nav-link">
-              <button
-                class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300"
-              >
-                Contact
-              </button>
-            </a>
+          <!-- Desktop links -->
+          <div class="hidden items-center gap-0.5 lg:flex">
+            <a href="{{ u_home }}" class="nav-link-item {% if request.path == u_home %}is-active{% endif %}">Home</a>
+            <a href="{{ u_clubs }}" class="nav-link-item {% if request.path == u_clubs %}is-active{% endif %}">Clubs</a>
+            <a href="{{ u_tech }}" class="nav-link-item {% if request.path == u_tech %}is-active{% endif %}">Tech Teams</a>
+            <a href="{{ u_events }}" class="nav-link-item {% if request.path == u_events %}is-active{% endif %}">Events</a>
+            <a href="{{ u_team }}" class="nav-link-item {% if request.path == u_team %}is-active{% endif %}">Team</a>
+            <a href="{{ u_portals }}" class="nav-link-item {% if request.path == u_portals %}is-active{% endif %}">Portals</a>
+            <a href="{{ u_ach }}" class="nav-link-item {% if request.path == u_ach %}is-active{% endif %}">Achievements</a>
+            <a href="{{ u_hof }}" class="nav-link-item {% if request.path == u_hof %}is-active{% endif %}">Hall of Fame</a>
+            <a href="{{ u_contact }}" class="nav-link-item nav-cta ml-2">Contact</a>
           </div>
 
-          <!-- Right Side Controls -->
-          <div class="flex items-center gap-4">
-            <!-- Mobile Menu Button -->
-            <button class="lg:hidden p-2 rounded-lg hover:bg-slate-700/50 transition-all duration-300" id="hamburger">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6 hamburger-icon block"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16m-7 6h7"
-                />
-              </svg>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="h-6 w-6 cross-icon hidden"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
+          <!-- Mobile menu button -->
+          <button
+            id="hamburger"
+            type="button"
+            class="icon-btn lg:hidden"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg class="hamburger-icon h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h12M4 17h8" />
+            </svg>
+            <svg class="cross-icon hidden h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
-        <!-- Mobile Menu -->
-        <div class="lg:hidden">
-          <div id="mobileMenu" class="hidden px-4 pb-4">
-            <div class="flex flex-col space-y-2">
-              <a href="{% url 'home' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Home
-                </button>
-              </a>
-              <a href="{% url 'club_list' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Clubs
-                </button>
-              </a>
-              <a href="{% url 'techteam_list' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Tech Teams
-                </button>
-              </a>
-              <a href="{% url 'events' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Events
-                </button>
-              </a>
-              <a href="{% url 'team' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Team
-                </button>
-              </a>
-              <a href="{% url 'portal_list' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Portals
-                </button>
-              </a>
-              <a href="{% url 'achievement_list' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Achievements
-                </button>
-              </a>
-              <a href="{% url 'halloffame_list' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Hall Of Fame
-                </button>
-              </a>
-              <a href="{% url 'contact' %}" class="nav-link">
-                <button class="w-full px-4 py-2 text-left rounded-lg text-sm font-medium hover:bg-slate-700/50 transition-all duration-300">
-                  Contact
-                </button>
-              </a>
-            </div>
-          </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden border-t border-violet-300/15 px-3 pb-3 pt-2 lg:hidden">
+          <a href="{{ u_home }}" class="nav-link-item {% if request.path == u_home %}is-active{% endif %}">Home</a>
+          <a href="{{ u_clubs }}" class="nav-link-item {% if request.path == u_clubs %}is-active{% endif %}">Clubs</a>
+          <a href="{{ u_tech }}" class="nav-link-item {% if request.path == u_tech %}is-active{% endif %}">Tech Teams</a>
+          <a href="{{ u_events }}" class="nav-link-item {% if request.path == u_events %}is-active{% endif %}">Events</a>
+          <a href="{{ u_team }}" class="nav-link-item {% if request.path == u_team %}is-active{% endif %}">Team</a>
+          <a href="{{ u_portals }}" class="nav-link-item {% if request.path == u_portals %}is-active{% endif %}">Portals</a>
+          <a href="{{ u_ach }}" class="nav-link-item {% if request.path == u_ach %}is-active{% endif %}">Achievements</a>
+          <a href="{{ u_hof }}" class="nav-link-item {% if request.path == u_hof %}is-active{% endif %}">Hall of Fame</a>
+          <a href="{{ u_contact }}" class="nav-link-item {% if request.path == u_contact %}is-active{% endif %}">Contact</a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
+
+    <main>
     {% block content %} {% endblock %}
     </main>
 
-    <footer class="text-center py-4">
-      <div class="flex flex-col items-center">
-        <!-- <h1 class=" font-font text-center w-full text-xl mb-4">CONTACT US</h1> -->
-        <div class="flex flex-col gap-8 item-center">
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a
-              class="flex gap-2"
-              href="https://www.facebook.com/tech.iitb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="{% static 'img/facebook.svg' %}"
-                alt="Facebook profile"
-              />
-              <span class="font-font">Facebook</span>
+    <footer class="border-t border-violet-400/20 bg-[#08040f]/70">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1fr_auto] lg:px-8">
+        <div class="max-w-sm">
+          <p class="font-semibold text-white" style="font-family: 'Outfit', sans-serif; font-size: 1.125rem">
+            Institute Technical Council
+          </p>
+          <p class="mt-2 text-sm muted">
+            Student Activity Centre, IIT Bombay, Powai, Mumbai 400076
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <a class="icon-btn" href="https://www.instagram.com/tech.iitb" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <img src="{% static 'img/instagram.svg' %}" alt="" class="h-4 w-4" />
             </a>
-            <a
-              class="flex gap-2"
-              href="https://www.instagram.com/tech.iitb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="{% static 'img/instagram.svg' %}"
-                alt="Instagram profile"
-              />
-              <span class="font-font">Instagram</span>
+            <a class="icon-btn" href="https://www.facebook.com/tech.iitb" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <img src="{% static 'img/facebook.svg' %}" alt="" class="h-4 w-4" />
             </a>
-            <a
-              class="flex gap-2"
-              href="https://twitter.com/tech_iitb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img src="{% static 'img/twitter.svg' %}" alt="Twitter profile" />
-              <span class="font-font">Twitter</span>
+            <a class="icon-btn" href="https://twitter.com/tech_iitb" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+              <img src="{% static 'img/twitter.svg' %}" alt="" class="h-4 w-4" />
             </a>
-            <a class="flex gap-2" href="tel:8128679781">
-              <img src="{% static 'img/phone.svg' %}" alt="Phone" />
-              <span class="font-font">8128679781</span>
+            <a class="icon-btn" href="mailto:gsectech@iitb.ac.in" aria-label="Email">
+              <img src="{% static 'img/mail.svg' %}" alt="" class="h-4 w-4" />
             </a>
-            <a class="flex gap-2" href="mailto:gsectech@iitb.ac.in">
-              <img src="{% static 'img/mail.svg' %}" alt="Email" />
-              <span class="font-font">gsectech@iitb.ac.in</span>
+            <a class="icon-btn" href="tel:8128679781" aria-label="Phone">
+              <img src="{% static 'img/phone.svg' %}" alt="" class="h-4 w-4" />
             </a>
           </div>
         </div>
+        <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-2.5 text-sm sm:grid-cols-4 md:grid-cols-2">
+          <a href="{{ u_home }}" class="muted hover:text-violet-300 transition-colors">Home</a>
+          <a href="{{ u_clubs }}" class="muted hover:text-violet-300 transition-colors">Clubs</a>
+          <a href="{{ u_tech }}" class="muted hover:text-violet-300 transition-colors">Tech Teams</a>
+          <a href="{{ u_events }}" class="muted hover:text-violet-300 transition-colors">Events</a>
+          <a href="{{ u_team }}" class="muted hover:text-violet-300 transition-colors">Team</a>
+          <a href="{{ u_portals }}" class="muted hover:text-violet-300 transition-colors">Portals</a>
+          <a href="{{ u_ach }}" class="muted hover:text-violet-300 transition-colors">Achievements</a>
+          <a href="{{ u_hof }}" class="muted hover:text-violet-300 transition-colors">Hall of Fame</a>
+          <a href="{{ u_contact }}" class="muted hover:text-violet-300 transition-colors">Contact</a>
+        </nav>
       </div>
-      <p class="mt-8">Developed by ITC Web Team with ❤️</p>
+      <div class="border-t border-violet-300/10">
+        <div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs sm:flex-row sm:justify-between sm:px-6 lg:px-8" style="color: rgba(221, 214, 254, 0.45)">
+          <p>© {% now "Y" %} Institute Technical Council, IIT Bombay</p>
+          <p>Built by the ITC Web Team</p>
+        </div>
+      </div>
     </footer>
     <script
       async
@@ -380,7 +309,6 @@
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-      dataLayer.push(arguments);
       gtag("config", "G-G6E0KHTTEW");
     </script>
     <script type="application/ld+json">
@@ -456,27 +384,24 @@
         }
       }
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
         const hamburger = document.getElementById("hamburger");
         const mobileMenu = document.getElementById("mobileMenu");
-        const hamburgerIcon = document.querySelector(".hamburger-icon");
-        const crossIcon = document.querySelector(".cross-icon");
+        const hamburgerIcon = hamburger.querySelector(".hamburger-icon");
+        const crossIcon = hamburger.querySelector(".cross-icon");
 
-        hamburger.addEventListener("click", () => {
-          mobileMenu.classList.toggle("hidden");
-          hamburgerIcon.classList.toggle("hidden");
-          crossIcon.classList.toggle("hidden");
-        });
-
-        // Close mobile menu when clicking outside
+        function setMenu(open) {
+          mobileMenu.classList.toggle("hidden", !open);
+          hamburgerIcon.classList.toggle("hidden", open);
+          crossIcon.classList.toggle("hidden", !open);
+          hamburger.setAttribute("aria-expanded", String(open));
+          hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+        hamburger.addEventListener("click", () => setMenu(mobileMenu.classList.contains("hidden")));
+        // Close when tapping outside the menu
         document.addEventListener("click", (event) => {
-          if (!hamburger.contains(event.target) && !mobileMenu.contains(event.target)) {
-            mobileMenu.classList.add("hidden");
-            hamburgerIcon.classList.remove("hidden");
-            crossIcon.classList.add("hidden");
-          }
+          if (!hamburger.contains(event.target) && !mobileMenu.contains(event.target)) setMenu(false);
         });
       });
     </script>

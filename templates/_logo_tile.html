@@ -1,0 +1,5 @@
+{% load ui %}{# Logo with the first letters of the name behind it, so a missing or broken image still looks fine. #}
+<span class="logo-tile relative {{ cls }}">
+  <span aria-hidden="true">{{ name|initials }}</span>
+  {% if src %}<img src="{{ src }}" alt="" loading="lazy" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover" />{% endif %}
+</span>

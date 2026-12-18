@@ -26,7 +26,13 @@ def home(request):
     
     competition_teams = CompetitionTeam.objects.select_related('recruiting_club')
 
+    clubs_with_logo = list(clubs)
+    techteams_with_logo = list(techteams)
     context = {
+        'club_stack': clubs_with_logo[:7],
+        'club_extra': max(0, len(clubs_with_logo) - 7),
+        'techteam_stack': techteams_with_logo[:7],
+        'techteam_extra': max(0, len(techteams_with_logo) - 7),
         'workreports': workreports,
         'competition_teams': competition_teams,
         'gallery': gallery,
