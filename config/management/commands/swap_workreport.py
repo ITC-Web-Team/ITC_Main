@@ -13,11 +13,11 @@ TITLE = 'Mid Term Work Report 2026-27'
 class Command(BaseCommand):
     help = (
         "Add the 2026-27 mid term work report and delete the 2021-22 one. "
-        "Pass the shareable link of the PDF with --url. Safe to re-run. Use --dry-run to preview."
+        "The PDF link can be overridden with --url. Safe to re-run. Use --dry-run to preview."
     )
 
     def add_arguments(self, parser):
-        parser.add_argument('--url', required=True, help='Shareable link to the report PDF (for example a Google Drive link).')
+        parser.add_argument('--url', default='https://drive.google.com/file/d/1ErYmYH8CeMgrEeLNu-T0XoSLGU7hSlk6/view?usp=sharing', help='Shareable link to the report PDF (for example a Google Drive link).')
         parser.add_argument('--dry-run', action='store_true', help='Show what would change without saving.')
 
     def handle(self, *args, **options):
