@@ -6,7 +6,7 @@ from collections import defaultdict
 from .models import Body, Member, Achievement, Portal, TechStack, Cabinet, WorkReport, InterIIT, ProblemStatements, Gallery, Event, TeamMember, CompetitionTeam
 
 def home(request):
-    workreports = WorkReport.objects.all().order_by('-title').reverse()
+    workreports = WorkReport.objects.all().order_by('-id')
     gallery = Gallery.objects.all()
     
     # Get all bodies with logos
