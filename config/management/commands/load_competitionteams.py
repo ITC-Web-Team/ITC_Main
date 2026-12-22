@@ -21,6 +21,7 @@ class Command(BaseCommand):
     )
 
     def add_arguments(self, parser):
+        parser.add_argument('--replace-logos', action='store_true', help='Overwrite a team\'s existing logo with the bundled one.')
         parser.add_argument('--dry-run', action='store_true', help='Show what would change without saving.')
 
     def find_club(self, needle):
@@ -64,7 +65,7 @@ class Command(BaseCommand):
                         team.save()
 
                 logo_file = LOGOS / row['logo'] if row.get('logo') else None
-                if logo_file and logo_file.exists() and not team.logo:
+                if logo_file and logo_file.exists() and (options['replace_logos'] or not team.logo):
                     self.stdout.write(f"      uploading logo {logo_file.name}")
                     if not dry:
                         with open(logo_file, 'rb') as fh:
