@@ -58,5 +58,53 @@
     "date": "2025-10-31",
     "title": "Silver medal at iGEM 2025",
     "description": "iGEM IIT Bombay won a Silver medal at the iGEM Grand Jamboree 2025 in Paris with AureoLyze, a yeast-made bio-coolant for immersion cooling of data centres."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2026-05-25",
+    "title": "2nd place at Solar Decathlon India 2026",
+    "description": "Project Sheetansh placed second in the Residential Cooling Retrofit Product Challenge at the national finals in Mysuru. The team designed a personal cooling dome that cools the space around a person instead of the entire room. The date shown is approximate."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2023-04-23",
+    "title": "2nd place overall at the US Solar Decathlon Build Challenge 2023",
+    "description": "Team SHUNYA designed and built Vivaan, a full-scale solar home on the IIT Bombay campus. The house combined passive cooling, rooftop solar power and reused building materials."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2023-06-30",
+    "title": "Best Case Study Presentation Award at AEEE ENERGISE 2023",
+    "description": "Ali Khan, Eshica Arya and Prabhat Sharma presented the construction of Vivaan. Their case study documented how the team sealed prefabricated joints, protected building panels during the monsoon and integrated an experimental dehumidifier. The date shown is approximate."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2021-04-21",
+    "title": "2nd place at the US Solar Decathlon Design Challenge 2021",
+    "description": "Project Daksh placed second in the Attached Housing Division. The design proposed clusters of homes with shared amenities for Artist Village in Belapur, Navi Mumbai."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2018-08-17",
+    "title": "Best Participation Award at Solar Decathlon China 2018",
+    "description": "Team SHUNYA received the Best Participation Award in Dezhou, China, where students assembled Solarise, a modular solar house built from prefabricated components."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2014-07-12",
+    "title": "Honourable Mention in Sustainability at Solar Decathlon Europe 2014",
+    "description": "The jury in Versailles, France, recognised H-Naught, Team SHUNYA's first full-scale solar home, for its approach to sustainable housing."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2026-02-04",
+    "title": "Research on CO2 heat pumps presented at ASHRAE Winter Conference 2026",
+    "description": "Shubhanshu Rai, Althaf Shaik and Anish Modi presented 'Transcritical CO2 Heat Pump: Sustainable Cooling and Heating Solutions for Indian Public Health Centres', which examines how one heat pump using carbon dioxide as a refrigerant could meet both heating and cooling needs in Indian public health centres."
+  },
+  {
+    "body": "Team Shunya",
+    "date": "2026-11-18",
+    "title": "Two papers presented at ASim 2026, Singapore",
+    "description": "Prabhat Sharma presented two short papers at the Asian Building Performance Simulation Conference: one on combining insulation with phase change materials for Mumbai housing, and one on turning old buildings into net-positive energy buildings with solar PV and smart energy management."
   }
 ]

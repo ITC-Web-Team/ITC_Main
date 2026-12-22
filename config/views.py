@@ -15,7 +15,7 @@ def home(request):
     communities = Body.objects.filter(type=2, logo__isnull=False)
     
     # Get recent achievements (last 6)
-    recent_achievements = Achievement.objects.all().order_by('-date')[:6]
+    recent_achievements = Achievement.objects.all().order_by('-date', '-id')[:6]
     
     # Get latest Inter IIT results
     latest_interiit = InterIIT.objects.all().order_by('-year').first()
@@ -94,7 +94,7 @@ def achievement_list(request):
         achievements = Achievement.objects.all()
     
     achievements_by_year = defaultdict(list)
-    for achievement in achievements.order_by('-date'):
+    for achievement in achievements.order_by('-date', '-id'):
         achievements_by_year[achievement.date.year].append(achievement)
     
     sorted_achievements = dict(sorted(achievements_by_year.items(), reverse=True))
